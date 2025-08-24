@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Maroquin</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #fff;
+      color: #1d1d1f;
+      overflow-x: hidden;
+    }
+    header {
+      text-align: center;
+      padding: 100px 20px 40px;
+    }
+    header img {
+      height: 80px;
+      margin-bottom: 30px;
+    }
+    header h1 {
+      font-size: 48px;
+      font-weight: 600;
+    }
+    h3 { 
+      margin-top: 2%;
+    }
+    header p.tagline {
+      font-size: 20px;
+      color: #6e6e73;
+      margin-top: 10px;
+    }
+    .section {
+      padding: 100px 20px;
+      max-width: 1000px;
+      margin: auto;
+      text-align: center;
+    }
+    .section h2 {
+      font-size: 36px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .section p {
+      font-size: 20px;
+      line-height: 1.6;
+      color: #515154;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+    .product {
+      border-radius: 20px;
+      background-color: #f5f5f7;
+      padding: 30px 20px;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    .product:hover {
+      transform: translateY(-5px);
+    }
+    .product h3 {
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .product p {
+      font-size: 16px;
+      color: #6e6e73;
+    }
+    .gallery-section {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 80px 20px;
+      background-color: #fafafa;
+    }
+    .gallery-section.active {
+      display: flex;
+    }
+    .gallery-title {
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+    .gallery-images {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .gallery-images img {
+      width: 250px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    footer {
+      text-align: center;
+      padding: 60px 20px;
+      background-color: #f5f5f7;
+      font-size: 14px;
+      color: #6e6e73;
+    }
+    a {
+      color: inherit;
+      text-decoration: underline;
+    }
+    .whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25D366;
+  padding: 12px;
+  border-radius: 50%;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Atelier Maroquin Logo" />
+    <h1>Atelier Maroquin</h1>
+    <p class="tagline">Handmade Luxury Leather Goods</p>
+  </header>
+
+  <section class="section">
+    <h2>Crafted to Last</h2>
+    <p>
+      At Atelier Maroquin, we believe that true luxury lies in the art of craftsmanship. Each of our products is meticulously handcrafted in small batches, using only the finest, ethically sourced leather. Our artisans, with years of experience and dedication, shape every item with precision, care, and an eye for detail that machines simply cannot replicate.
+    </p>
+    <p style="margin-top: 20px">
+      Rooted in tradition, our workshop pays homage to classical leatherworking techniques while embracing a modern design philosophy. Whether you’re selecting a gift or choosing something for yourself, Atelier Maroquin offers objects of quiet sophistication—designed to endure and elevate the everyday.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>Our Unique Process</h2>
+    <div class="process">
+      <h3>Custom Hand-Dyed Outer Shell</h3>
+      <p>Every product begins with a full-grain, natural Indian leather outer layer. We hand-dye the leather, allowing clients to choose a base color that resonates with their personality and style. This bespoke touch ensures that no two pieces are ever exactly alike.</p>
+
+      <h3>Refined Interior Finish</h3>
+      <p>For the inner layers, we use premium finished leather. This balance of natural and refined materials brings durability, comfort, and elegance together in harmony.</p>
+
+      <h3>Burnished Flesh Side & Edges</h3>
+      <p>We treat the flesh side with Tokonole, a Japanese burnishing compound that smooths and strengthens fibers. The edges are beveled and burnished, giving a clean and polished finish that lasts.</p>
+
+      <h3>Eco-Friendly Adhesives</h3>
+      <p>All layers are bound using water-based adhesives, making our process safer and environmentally responsible.</p>
+
+      <h3>Strong, Durable Stitching</h3>
+      <p>We use braided polyester threads for their superior strength and resistance to wear, ensuring every stitch is precise and lasting.</p>
+
+      <h3>Premium Indian Leather</h3>
+      <p>Our products combine Indian full-grain natural leather for the outer shell and finished leather for the inner lining, creating pieces that balance authenticity, durability, and timeless beauty.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Our Products</h2>
+    <div class="products">
+      <div class="product" onclick="showGallery('wallets')">
+        <h3>Classic Bifold Wallet</h3>
+        <p>A timeless design that blends tradition with elegance.</p>
+      </div>
+      <div class="product" onclick="showGallery('minimalist')">
+        <h3>Minimalist Wallet</h3>
+        <p>Slim, sleek, and efficient — built for the essentials.</p>
+      </div>
+      <div class="product" onclick="showGallery('passport')">
+        <h3>Passport Wallet</h3>
+        <p>Secure your travel documents in refined leather.</p>
+      </div>
+      <div class="product" onclick="showGallery('keychains')">
+        <h3>Key Chains</h3>
+        <p>Small accents with bold craftsmanship for everyday carry.</p>
+      </div>
+      <div class="product" onclick="showGallery('others')">
+        <h3>Other Products</h3>
+        <p>All the other things that we create.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="wallets" class="gallery-section">
+    <h2 class="gallery-title">Classic Bifold Wallets</h2>
+    <div class="gallery-images">
+      <img src="pictures/bifold/w1.jpeg" alt="Wallet 1">
+      <img src="pictures/bifold/w2.jpeg" alt="Wallet 2">
+      <img src="pictures/bifold/w3.jpeg" alt="Wallet 2">
+      <img src="pictures/bifold/w4.jpeg" alt="Wallet 2">
+      <img src="pictures/bifold/w5.jpeg" alt="Wallet 2">
+      <img src="pictures/bifold/w6.jpeg" alt="Wallet 2">
+    </div>
+  </div>
+
+  <div id="minimalist" class="gallery-section">
+    <h2 class="gallery-title">Minimalist Wallets</h2>
+    <div class="gallery-images">
+      <img src="pictures/minimalist/1.jpeg" alt="Minimalist Wallet 1">
+      <img src="pictures/minimalist/2.jpeg" alt="Minimalist Wallet 1">
+      <img src="pictures/minimalist/3.jpeg" alt="Minimalist Wallet 1">
+      <img src="pictures/minimalist/4.jpeg" alt="Minimalist Wallet 1">
+    </div>
+  </div>
+
+  <div id="passport" class="gallery-section">
+    <h2 class="gallery-title">Passport Wallets</h2>
+    <div class="gallery-images">
+      <img src="pictures/passport/1.jpeg" alt="Passport Wallet 1">
+      <img src="pictures/passport/2.jpeg" alt="Passport Wallet 2">
+    </div>
+  </div>
+
+  <div id="belts" class="gallery-section">
+    <h2 class="gallery-title">Belts</h2>
+    <div class="gallery-images">
+      <img src="belt1.jpg" alt="Belt 1">
+      <img src="belt2.jpg" alt="Belt 2">
+    </div>
+  </div>
+
+  <div id="keychains" class="gallery-section">
+    <h2 class="gallery-title">Key Chains</h2>
+    <div class="gallery-images">
+      <img src="pictures/keychains/kc1.jpeg" alt="Keychain 1">
+      <img src="pictures/keychains/kc2.jpeg" alt="Keychain 2">
+    </div>
+  </div>
+
+
+  <div id="others" class="gallery-section">
+    <h2 class="gallery-title">Others</h2>
+    <div class="gallery-images">
+      <img src="pictures/misc/lds_1.jpeg" alt="Coaster 1">
+      <img src="pictures/misc/lds_2.jpeg" alt="Coaster 2">
+      <img src="pictures/misc/lds_3.jpeg" alt="Coaster 2">
+      <img src="pictures/misc/gcase_1.jpeg" alt="Coaster 2">
+      <img src="pictures/misc/gcase_2.jpeg" alt="Coaster 2">
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:arjun.rajeev@outlook.com">arjun.rajeev@outlook.com</a></p>
+  </section>
+
+  <a href="https://wa.me/917680074772" target="_blank" class="whatsapp-float">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+        alt="WhatsApp" width="32" height="32">
+  </a>
+
+  <footer>
+    &copy; 2025 Atelier Maroquin. All rights reserved.
+  </footer>
+
+  <script>
+    function showGallery(id) {
+      const galleries = document.querySelectorAll('.gallery-section');
+      galleries.forEach(gallery => {
+        gallery.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: document.getElementById(id).offsetTop - 60, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
